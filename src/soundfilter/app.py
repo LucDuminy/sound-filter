@@ -30,7 +30,7 @@ def clean_file():
     status_label.config(text="Cleaning...")
     root.update()
     try:
-        process_file(selected_path, out_path)
+        process_file(selected_path, out_path, threshold=threshold_slider.get())
         status_label.config(text="Saved: " + out_path)
     except Exception as error:
         status_label.config(text="Error: " + str(error))
@@ -38,13 +38,27 @@ def clean_file():
 
 root = tk.Tk()
 root.title("Sound Filter")
-root.geometry("420x220")
+root.geometry("420x320")
 
 open_button = tk.Button(root, text="Open audio file...", command=choose_file)
 open_button.pack(pady=15)
 
 file_label = tk.Label(root, text="No file selected", wraplength=380)
 file_label.pack()
+
+
+threshold_slider = tk.Scale(
+    root,
+    from_=1.0,
+    to=6.0,
+    resolution=0.5,
+    orient="horizontal",
+    length=300,
+    label="Threshold (higher = more aggressive)",
+)
+threshold_slider.set(3)
+threshold_slider.pack(pady=10)
+
 
 clean_button = tk.Button(root, text="Clean audio", command=clean_file)
 clean_button.pack(pady=15)
