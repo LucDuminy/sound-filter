@@ -1,4 +1,4 @@
-import matplotlib.pyplot as plt
+import matplotlib.pyplot as plt #This is for testing, does not affect the actual noise filter
 
 from audio_io import load_audio
 
