@@ -1,4 +1,4 @@
-import numpy as np
+import numpy as np #This is for testing, does not affect the actual noise filter
 import matplotlib.pyplot as plt
 
 from audio_io import load_audio
@@ -6,7 +6,7 @@ from filters import stft_roundtrip, estimate_noise, make_mask
 
 THRESHOLD = 3
 
-audio, sr = load_audio("samples/noisy.wav")
+audio, sr = load_audio("samples/noisy2_clean.wav")
 Z, _ = stft_roundtrip(audio, sr)
 noise = estimate_noise(Z)
 mask = make_mask(Z, noise, THRESHOLD)
