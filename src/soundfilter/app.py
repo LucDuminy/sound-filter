@@ -1,4 +1,5 @@
 import tkinter as tk
+import threading
 from tkinter import filedialog
 
 from pipeline import process_file
@@ -28,12 +29,26 @@ def clean_file():
         status_label.config(text="Choose a different name for the output file.")
         return
     status_label.config(text="Cleaning...")
-    root.update()
+    clean_button.config(state="disabled")
+    threshold = threshold_slider.get()
+    worker = threading.Thread(
+        target=run_cleaning, args=(selected_path, out_path, threshold), daemon=True
+    )
+    worker.start()
+
+
+def run_cleaning(in_path, out_path, threshold):
     try:
-        process_file(selected_path, out_path, threshold=threshold_slider.get())
-        status_label.config(text="Saved: " + out_path)
+        process_file(in_path, out_path, threshold=threshold)
+        message = "Saved: " + out_path
     except Exception as error:
-        status_label.config(text="Error: " + str(error))
+        message = "Error: " + str(error)
+    root.after(0, finish_cleaning, message)
+
+
+def finish_cleaning(message):
+    status_label.config(text=message)
+    clean_button.config(state="normal")
 
 
 root = tk.Tk()
