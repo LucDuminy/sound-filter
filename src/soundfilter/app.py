@@ -2,7 +2,7 @@ import tkinter as tk
 import threading
 from tkinter import filedialog
 
-from pipeline import process_file
+from soundfilter.pipeline import process_file
 
 selected_path = None
 

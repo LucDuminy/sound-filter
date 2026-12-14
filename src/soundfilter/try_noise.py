@@ -1,8 +1,8 @@
 import numpy as np #This is for testing, does not affect the actual noise filter
 import matplotlib.pyplot as plt
 
-from audio_io import load_audio
-from filters import stft_roundtrip, estimate_noise
+from soundfilter.audio_io import load_audio
+from soundfilter.filters import stft_roundtrip, estimate_noise
 
 audio, sr = load_audio("samples/noisy.wav")
 Z, _ = stft_roundtrip(audio, sr)

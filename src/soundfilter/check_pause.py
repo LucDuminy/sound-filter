@@ -1,7 +1,7 @@
 import numpy as np
 
-from audio_io import load_audio
-from filters import highpass, spectral_gate
+from soundfilter.audio_io import load_audio
+from soundfilter.filters import highpass, spectral_gate
 
 def rms_db(x):
     return 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-12)

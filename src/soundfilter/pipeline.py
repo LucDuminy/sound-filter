@@ -1,5 +1,5 @@
-from audio_io import load_audio, save_audio
-from filters import highpass, spectral_gate
+from soundfilter.audio_io import load_audio, save_audio
+from soundfilter.filters import highpass, spectral_gate
 
 
 def process_file(in_path, out_path, use_highpass=True, cutoff=80, threshold=3):

@@ -1,7 +1,7 @@
 import numpy as np #This is for testing, does not affect the actual noise filter
 import matplotlib.pyplot as plt
 
-from audio_io import load_audio
+from soundfilter.audio_io import load_audio
 
 audio, sr = load_audio("samples/noisy.wav")
 time = np.arange(len(audio)) / sr

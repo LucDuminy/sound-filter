@@ -1,7 +1,7 @@
 import numpy as np #This is for testing, does not affect the actual noise filter
 import soundfile as sf
 
-from audio_io import load_audio
+from soundfilter.audio_io import load_audio
 
 SR = 48000
 

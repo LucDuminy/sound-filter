@@ -1,7 +1,7 @@
 import numpy as np
 import soundfile as sf
 
-from pipeline import process_file
+from soundfilter.pipeline import process_file
 
 SR = 48000
 

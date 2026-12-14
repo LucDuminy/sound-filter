@@ -1,6 +1,6 @@
 import matplotlib.pyplot as plt #This is for testing, does not affect the actual noise filter
 
-from audio_io import load_audio
+from soundfilter.audio_io import load_audio
 
 audio, sr = load_audio("samples/noisy2.wav")
 

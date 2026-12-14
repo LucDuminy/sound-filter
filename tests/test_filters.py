@@ -1,6 +1,6 @@
 import numpy as np
 
-from filters import highpass, spectral_gate
+from soundfilter.filters import highpass, spectral_gate
 
 SR = 48000
 

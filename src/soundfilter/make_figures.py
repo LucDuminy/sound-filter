@@ -2,7 +2,7 @@ import os
 
 import matplotlib.pyplot as plt
 
-from audio_io import load_audio
+from soundfilter.audio_io import load_audio
 
 pairs = [("samples/noisy2.wav", "Before"), ("samples/noisy2_clean.wav", "After")]
 
