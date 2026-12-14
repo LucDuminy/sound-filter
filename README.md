@@ -20,7 +20,7 @@ A desktop app that removes steady background noise from speech recordings, built
 | Recording | Noise type | Outcome |
 |---|---|---|
 | Washing machine behind speech | Mostly steady | Level in a speech pause fell from -33.1 dB to -46.4 dB (13.3 dB); the speaker's voice (mine) sounded mostly          unchanged |
-| Music behind speech | Changing, pitched | The instruments were mostly removed with the chosen smoothing, but the singers' voices stayed, they look like speech to a threshold (The song is Radioactive by Imagine Dragons) |
+| Music behind speech | Changing, pitched | The instruments were mostly removed with the chosen smoothing, but the singers' voices stayed, they look like speech to a threshold|
 
 The pause measurement is a single 0.4 s window on one recording, so treat it as an early indication. A proper evaluation with known clean speech is planned (see Roadmap).
 
