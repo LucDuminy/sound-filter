@@ -2,7 +2,7 @@ import matplotlib.pyplot as plt
 
 from audio_io import load_audio
 
-audio, sr = load_audio("samples/noisy.wav")
+audio, sr = load_audio("samples/noisy2.wav")
 
 plt.figure(figsize=(10, 4))
 plt.specgram(audio, NFFT=2048, Fs=sr, noverlap=1536, cmap="magma")

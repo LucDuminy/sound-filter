@@ -1,7 +1,9 @@
 import soundfile as sf
 
-def load_audio(path): # function to load audio
+def load_audio(path):
     samples, sample_rate = sf.read(path)
+    if samples.ndim > 1:
+        samples = samples.mean(axis=1)
     return samples, sample_rate
 
 def save_audio(path, samples, sample_rate):
