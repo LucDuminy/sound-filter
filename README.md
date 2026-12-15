@@ -17,10 +17,15 @@ A desktop app that removes steady background noise from speech recordings, built
 
 ## Results
 
-| Recording | Noise type | Outcome |
+| Recording | Spectral gate (this project) | RNNoise (via `pyrnnoise`) |
 |---|---|---|
-| Washing machine behind speech | Mostly steady | Level in a speech pause fell from -33.1 dB to -46.4 dB (13.3 dB); the speaker's voice (mine) sounded mostly          unchanged |
-| Music behind speech | Changing, pitched | The instruments were mostly removed with the chosen smoothing, but the singers' voices stayed, they look like speech to a threshold|
+| Washing machine behind speech | Level in a speech pause fell from -33.1 dB to -46.4 dB (13.3 dB); voice sounded unchanged | Background noise nearly gone, but the voice sounded robotic with short hums inside words |
+| Music behind speech | Music chopped in and out; the singers' voices remained | Music and the singers' voices were both removed |
+
+![Original, spectral gate and RNNoise on the washing-machine recording](docs/spectrogram_comparison.png)
+
+
+The gate numbers come from one 0.4 s pause on one recording. The RNNoise results are listening notes only. RNNoise was run separately with the `pyrnnoise` package and is not part of the app yet. A measured evaluation is planned (see Roadmap).
 
 The pause measurement is a single 0.4 s window on one recording, so treat it as an early indication. A proper evaluation with known clean speech is planned (see Roadmap).
 
@@ -29,6 +34,7 @@ The pause measurement is a single 0.4 s window on one recording, so treat it as 
 Developed on Windows with Python 3.13
 ```
 pip install -r requirements.txt
+pip install -e 
 python src/soundfilter/app.py
 ```
 
@@ -61,9 +67,10 @@ pytest
 - Works on whole files, not live audio.
 - Assumes the noise is steady. Music, chatter and other changing sounds are handled poorly.
 - It cannot tell speech from other voices.
+- RNNoise produced a robotic quality and short hums on the washing-machine recording; the cause was not determined.
 
 ## Roadmap
 
-- [ ] Compare against an ML denoiser (RNNoise)
+- [x] Compare against an ML denoiser (RNNoise)
 - [ ] Measured evaluation: mix clean speech with noise at a known SNR and report the improvement in dB
 - [ ] Real-time version and an embedded port
