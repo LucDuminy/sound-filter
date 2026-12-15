@@ -1,5 +1,5 @@
 # Sound Filter
-
+![tests](https://github.com/LucDuminy/sound-filter/actions/workflows/tests.yml/badge.svg)
 A desktop app that removes background noise from speech recordings, with two methods: classical STFT spectral gating, and RNNoise (a recurrent neural network).
 
 ![Before and after spectrograms](docs/spectrogram_before_after.png)
