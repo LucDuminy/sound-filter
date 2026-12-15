@@ -1,6 +1,6 @@
-import tkinter as tk
 import threading
-from tkinter import filedialog
+import tkinter as tk
+from tkinter import filedialog, ttk
 
 from soundfilter.pipeline import process_file
 
@@ -16,9 +16,20 @@ def choose_file():
         status_label.config(text="")
 
 
+def on_method_change(event=None):
+    if method_box.get() == "RNNoise":
+        threshold_slider.config(state="disabled")
+    else:
+        threshold_slider.config(state="normal")
+
+
 def clean_file():
     if selected_path is None:
         status_label.config(text="Open a file first.")
+        return
+    method = "rnnoise" if method_box.get() == "RNNoise" else "gate"
+    if method == "rnnoise" and not selected_path.lower().endswith(".wav"):
+        status_label.config(text="RNNoise needs a WAV file.")
         return
     out_path = filedialog.asksaveasfilename(
         defaultextension=".wav", filetypes=[("WAV", "*.wav")]
@@ -32,14 +43,16 @@ def clean_file():
     clean_button.config(state="disabled")
     threshold = threshold_slider.get()
     worker = threading.Thread(
-        target=run_cleaning, args=(selected_path, out_path, threshold), daemon=True
+        target=run_cleaning,
+        args=(selected_path, out_path, threshold, method),
+        daemon=True,
     )
     worker.start()
 
 
-def run_cleaning(in_path, out_path, threshold):
+def run_cleaning(in_path, out_path, threshold, method):
     try:
-        process_file(in_path, out_path, threshold=threshold)
+        process_file(in_path, out_path, method=method, threshold=threshold)
         message = "Saved: " + out_path
     except Exception as error:
         message = "Error: " + str(error)
@@ -53,7 +66,7 @@ def finish_cleaning(message):
 
 root = tk.Tk()
 root.title("Sound Filter")
-root.geometry("420x320")
+root.geometry("420x380")
 
 open_button = tk.Button(root, text="Open audio file...", command=choose_file)
 open_button.pack(pady=15)
@@ -61,6 +74,12 @@ open_button.pack(pady=15)
 file_label = tk.Label(root, text="No file selected", wraplength=380)
 file_label.pack()
 
+method_label = tk.Label(root, text="Method")
+method_label.pack(pady=(10, 0))
+method_box = ttk.Combobox(root, values=["Spectral gate", "RNNoise"], state="readonly")
+method_box.set("Spectral gate")
+method_box.bind("<<ComboboxSelected>>", on_method_change)
+method_box.pack()
 
 threshold_slider = tk.Scale(
     root,
@@ -69,11 +88,10 @@ threshold_slider = tk.Scale(
     resolution=0.5,
     orient="horizontal",
     length=300,
-    label="Threshold (higher = more aggressive)",
+    label="Threshold (spectral gate only)",
 )
 threshold_slider.set(3)
 threshold_slider.pack(pady=10)
-
 
 clean_button = tk.Button(root, text="Clean audio", command=clean_file)
 clean_button.pack(pady=15)

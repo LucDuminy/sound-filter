@@ -1,6 +1,6 @@
 # Sound Filter
 
-A desktop app that removes steady background noise from speech recordings, built in Python with classical signal processing (STFT spectral gating).
+A desktop app that removes background noise from speech recordings, with two methods: classical STFT spectral gating, and RNNoise (a recurrent neural network).
 
 ![Before and after spectrograms](docs/spectrogram_before_after.png)
 
@@ -34,8 +34,9 @@ The pause measurement is a single 0.4 s window on one recording, so treat it as 
 Developed on Windows with Python 3.13
 ```
 pip install -r requirements.txt
-pip install -e 
+pip install -e . 
 python src/soundfilter/app.py
+pip install pyrnnoise   # optional, enables the RNNoise method
 ```
 
 Open an audio file (WAV, FLAC or OGG), set the threshold, and click **Clean audio**. A higher threshold removes more noise but can cut quiet speech and blur s and t sounds in speech.
@@ -61,6 +62,7 @@ pytest
 | `src/soundfilter/pipeline.py` | Runs the full chain on a file |
 | `src/soundfilter/app.py` | Tkinter desktop app |
 | `tests/` | Tests using synthetic signals with known answers |
+| `src/soundfilter/rnnoise_backend.py` | Optional RNNoise method (requires pyrnnoise) |
 
 ## Limitations
 
