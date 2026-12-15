@@ -224,3 +224,9 @@ __marimo__/
 
 # Audio Files
 samples/*.wav
+
+# PyInstaller build artifacts
+build/
+dist/
+*.spec
+
