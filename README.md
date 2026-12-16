@@ -66,7 +66,6 @@ pytest
 
 ## Limitations
 
-- Works on whole files, not live audio.
 - Assumes the noise is steady. Music, chatter and other changing sounds are handled poorly.
 - It cannot tell speech from other voices.
 - RNNoise produced a robotic quality and short hums on the washing-machine recording; the cause was not determined.
@@ -75,4 +74,3 @@ pytest
 
 - [x] Compare against an ML denoiser (RNNoise)
 - [ ] Measured evaluation: mix clean speech with noise at a known SNR and report the improvement in dB
-- [ ] Real-time version and an embedded port
