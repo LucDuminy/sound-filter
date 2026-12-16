@@ -25,33 +25,33 @@ A desktop app that removes background noise from speech recordings, with two met
 ![Original, spectral gate and RNNoise on the washing-machine recording](docs/spectrogram_comparison.png)
 
 
-The gate numbers come from one 0.4 s pause on one recording. The RNNoise results are listening notes only. RNNoise was run separately with the `pyrnnoise` package and is not part of the app yet. A measured evaluation is planned (see Roadmap).
+The gate numbers come from a single 0.4 s pause on one recording, so it's only an early indication. The RNNoise results are listening notes only. RNNoise is available in both the app and CLI when `pyrnnoise` is installed. A proper evaluation with known clean speech is planned (see Roadmap).
 
-The pause measurement is a single 0.4 s window on one recording, so treat it as an early indication. A proper evaluation with known clean speech is planned (see Roadmap).
 
 ## Usage
 
 Developed on Windows with Python 3.13
-```
+```bash
 pip install -r requirements.txt
-pip install -e . 
-python src/soundfilter/app.py
+pip install -e .
 pip install pyrnnoise   # optional, enables the RNNoise method
+python src/soundfilter/app.py
 ```
 
-Open an audio file (WAV, FLAC or OGG), set the threshold, and click **Clean audio**. A higher threshold removes more noise but can cut quiet speech and blur s and t sounds in speech.
+Open an audio file (WAV, FLAC or OGG), choose a method (**Spectral gate** or **RNNoise**), adjust the threshold if using the gate, and click **Clean audio**. A higher threshold removes more noise but can cut quiet speech and blur s and t sounds in speech.
 
 Command line:
 
-```
-python src/soundfilter/pipeline.py input.wav output.wav
+```bash
+python src/soundfilter/pipeline.py input.wav output.wav [gate|rnnoise]
 ```
 
 Tests:
 
-```
+```bash
 pytest
 ```
+
 
 ## Project structure
 
