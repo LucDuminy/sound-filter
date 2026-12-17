@@ -8,9 +8,9 @@ def highpass(samples, sample_rate, cutoff=80, order=4):
     return signal.sosfiltfilt(sos, samples)
 
 
-def stft_roundtrip(samples, sample_rate, n_fft=2048, hop=512):
-    _, _, Z = signal.stft(samples, fs=sample_rate, nperseg=n_fft, noverlap=n_fft - hop)
-    _, rebuilt = signal.istft(Z, fs=sample_rate, nperseg=n_fft, noverlap=n_fft - hop)
+def stft_roundtrip(samples, sample_rate): # uses the default for window size of SciPy (nperseg = 256, noverlap = 128)
+    _, _, Z = signal.stft(samples, fs=sample_rate)
+    _, rebuilt = signal.istft(Z, fs=sample_rate)
     return Z, rebuilt[:len(samples)]
 
 

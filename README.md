@@ -68,7 +68,7 @@ pytest
 
 - Assumes the noise is steady. Music, chatter and other changing sounds are handled poorly.
 - It cannot tell speech from other voices.
-- RNNoise produced a robotic quality and short hums on the washing-machine recording; the cause was not determined.
+- RNNoise produced a robotic quality and short hums on the washing-machine recording.
 
 ## Roadmap
 
